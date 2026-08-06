@@ -1,0 +1,249 @@
+/* ==================================================================
+   RadioShack Inventario — Identidad visual
+   Paleta:
+   --rs-red        #E31E24  rojo insignia RadioShack
+   --rs-red-dark   #A81319  rojo profundo (hover / headers)
+   --rs-cream      #FBF4EA  blanco cálido (fondo principal)
+   --rs-cream-2    #F2E8D8  panel secundario
+   --rs-charcoal   #2B2622  texto principal
+   --rs-amber      #F2A93B  LED ámbar (alertas de stock bajo)
+   --rs-green-led  #2E8B57  LED verde (stock saludable)
+   ================================================================== */
+
+:root {
+  --rs-red: #E31E24;
+  --rs-red-dark: #A81319;
+  --rs-cream: #FBF4EA;
+  --rs-cream-2: #F2E8D8;
+  --rs-charcoal: #2B2622;
+  --rs-amber: #F2A93B;
+  --rs-green-led: #2FB86B;
+  --rs-border: #E4D5BE;
+  --bs-body-font-family: 'Inter', system-ui, sans-serif;
+}
+
+body {
+  background-color: var(--rs-cream);
+  color: var(--rs-charcoal);
+  font-family: 'Inter', system-ui, sans-serif;
+  background-image:
+    linear-gradient(180deg, rgba(227,30,36,0.03) 0%, rgba(227,30,36,0) 180px);
+}
+
+.font-display {
+  font-family: 'Rajdhani', 'Inter', sans-serif;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+}
+
+.font-mono {
+  font-family: 'Share Tech Mono', monospace;
+}
+
+/* ---------------- Marca / logotipo tipo etiqueta vintage ---------------- */
+.rs-logo-badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  background: var(--rs-red);
+  color: #fff;
+  font-family: 'Rajdhani', sans-serif;
+  font-weight: 700;
+  font-size: 1.3rem;
+  border-radius: 6px;
+  box-shadow: 0 2px 0 var(--rs-red-dark), inset 0 0 0 2px rgba(255,255,255,0.25);
+}
+
+.rs-brand-text {
+  font-family: 'Rajdhani', sans-serif;
+  font-weight: 700;
+  font-size: 1.35rem;
+  letter-spacing: 0.03em;
+  color: var(--rs-charcoal);
+}
+.rs-brand-text span { color: var(--rs-red); }
+
+.rs-tagline {
+  font-family: 'Share Tech Mono', monospace;
+  font-size: 0.7rem;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--rs-red-dark);
+  opacity: 0.75;
+}
+
+/* ---------------- Navbar con textura de "líneas de escaneo" ---------------- */
+.rs-navbar {
+  background: linear-gradient(180deg, #ffffff, var(--rs-cream));
+  border-bottom: 3px solid var(--rs-red);
+  position: relative;
+}
+.rs-navbar::after {
+  content: "";
+  position: absolute;
+  left: 0; right: 0; bottom: -3px;
+  height: 3px;
+  background: repeating-linear-gradient(90deg, var(--rs-red) 0 14px, var(--rs-amber) 14px 16px);
+  opacity: 0.6;
+}
+
+.nav-link.rs-tab {
+  color: var(--rs-charcoal);
+  font-family: 'Rajdhani', sans-serif;
+  font-weight: 600;
+  letter-spacing: 0.03em;
+  border-bottom: 3px solid transparent;
+  border-radius: 0;
+  padding: 0.7rem 1rem;
+}
+.nav-link.rs-tab:hover { color: var(--rs-red); }
+.nav-link.rs-tab.active {
+  color: var(--rs-red) !important;
+  border-bottom-color: var(--rs-red);
+  background: transparent !important;
+}
+
+/* ---------------- Tarjetas tipo "pantalla LED" para estadísticas ---------------- */
+.rs-led-card {
+  background: linear-gradient(160deg, #241f1c, #322a25);
+  border-radius: 10px;
+  padding: 1.1rem 1.25rem;
+  color: #fff;
+  position: relative;
+  overflow: hidden;
+  border: 1px solid #46362c;
+}
+.rs-led-card::before {
+  content: "";
+  position: absolute; inset: 0;
+  background: repeating-linear-gradient(180deg, rgba(255,255,255,0.035) 0 2px, transparent 2px 4px);
+  pointer-events: none;
+}
+.rs-led-label {
+  font-family: 'Share Tech Mono', monospace;
+  font-size: 0.68rem;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: #cbb89e;
+  opacity: 0.8;
+}
+.rs-led-value {
+  font-family: 'Share Tech Mono', monospace;
+  font-size: 2.1rem;
+  line-height: 1.2;
+  text-shadow: 0 0 10px currentColor;
+}
+.rs-led-value.led-red { color: var(--rs-red); }
+.rs-led-value.led-amber { color: var(--rs-amber); }
+.rs-led-value.led-green { color: var(--rs-green-led); }
+
+/* ---------------- Componentes generales ---------------- */
+.card {
+  border: 1px solid var(--rs-border);
+  border-radius: 10px;
+  background: #fff;
+}
+.card-header.rs-header {
+  background: var(--rs-cream-2);
+  border-bottom: 1px solid var(--rs-border);
+  font-family: 'Rajdhani', sans-serif;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  color: var(--rs-red-dark);
+}
+
+.btn-rs-primary {
+  background-color: var(--rs-red);
+  border-color: var(--rs-red);
+  color: #fff;
+  font-weight: 600;
+}
+.btn-rs-primary:hover { background-color: var(--rs-red-dark); border-color: var(--rs-red-dark); color: #fff; }
+
+.btn-outline-rs {
+  border-color: var(--rs-red);
+  color: var(--rs-red);
+}
+.btn-outline-rs:hover { background-color: var(--rs-red); color: #fff; }
+
+.table thead th {
+  background: var(--rs-cream-2);
+  font-family: 'Rajdhani', sans-serif;
+  letter-spacing: 0.03em;
+  color: var(--rs-red-dark);
+  border-bottom: 2px solid var(--rs-border);
+  white-space: nowrap;
+}
+
+.badge-stock-ok { background: rgba(47,184,107,0.15); color: #1c7a48; }
+.badge-stock-low { background: rgba(242,169,59,0.2); color: #96650f; }
+.badge-stock-out { background: rgba(227,30,36,0.15); color: var(--rs-red-dark); }
+
+.sku-tag {
+  font-family: 'Share Tech Mono', monospace;
+  font-size: 0.78rem;
+  color: #7a6a58;
+}
+
+.rs-login-wrapper {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background:
+    radial-gradient(circle at 20% 20%, rgba(227,30,36,0.06), transparent 45%),
+    radial-gradient(circle at 80% 80%, rgba(242,169,59,0.08), transparent 45%),
+    var(--rs-cream);
+}
+
+.rs-login-card {
+  width: 100%;
+  max-width: 400px;
+  background: #fff;
+  border: 1px solid var(--rs-border);
+  border-top: 6px solid var(--rs-red);
+  border-radius: 12px;
+  padding: 2.2rem;
+  box-shadow: 0 20px 40px -20px rgba(43,38,34,0.25);
+}
+
+.rs-role-pill {
+  font-family: 'Share Tech Mono', monospace;
+  font-size: 0.72rem;
+  letter-spacing: 0.08em;
+  padding: 0.2rem 0.6rem;
+  border-radius: 20px;
+  background: var(--rs-cream-2);
+  color: var(--rs-red-dark);
+  border: 1px solid var(--rs-border);
+}
+
+.form-control:focus, .form-select:focus {
+  border-color: var(--rs-red);
+  box-shadow: 0 0 0 0.2rem rgba(227,30,36,0.15);
+}
+
+.rs-empty-state {
+  text-align: center;
+  padding: 3rem 1rem;
+  color: #8a7a68;
+}
+
+.low-stock-row { background: rgba(227,30,36,0.05); }
+
+.rs-section-title {
+  font-family: 'Rajdhani', sans-serif;
+  font-weight: 700;
+  color: var(--rs-charcoal);
+  border-left: 4px solid var(--rs-red);
+  padding-left: 0.6rem;
+}
+
+::-webkit-scrollbar { height: 8px; width: 8px; }
+::-webkit-scrollbar-thumb { background: var(--rs-border); border-radius: 4px; }
+
+@media (max-width: 576px) {
+  .rs-led-value { font-size: 1.6rem; }
+}
